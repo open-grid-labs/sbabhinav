@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Navbar from "@/components/Navbar";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
@@ -14,7 +13,6 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <main>
-      <Navbar />
       <div className="h-24 bg-[var(--color-background)]" />
       <Contact headingAs="h1" />
       <Footer />

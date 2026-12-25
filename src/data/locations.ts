@@ -313,7 +313,7 @@ export const locations: Location[] = [
       {
         heading: "Planning Your Shimla Shoot",
         paragraphs: [
-          "Not sure where to start? Our guide to the [best pre-wedding shoot locations in Shimla](/blog/best-pre-wedding-shoot-locations-shimla/) covers the Ridge, Jakhoo, Mashobra, Naldehra, Kufri, Chail and more — with the best light and season for each. For packages and what's included, see our [pre-wedding shoot price guide](/pre-wedding-shoot-price-himachal/), or browse [Vipasha & Nikhil's Shimla pre-wedding](/portfolio/vipasha-nikhil/).",
+          "Not sure where to start? Our guide to the [best pre-wedding shoot locations in Shimla](/blog/best-pre-wedding-shoot-locations-shimla/) covers the Ridge, Jakhoo, Mashobra, Naldehra, Kufri, Chail and more — with the best light and season for each. For packages and what's included, see our [pre-wedding shoot price guide](/pre-wedding-shoot-price-himachal/), or browse [Akshay & Shreya's Shimla pre-wedding](/portfolio/akshay-shreya/).",
         ],
       },
     ],

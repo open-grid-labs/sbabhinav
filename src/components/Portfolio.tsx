@@ -5,7 +5,10 @@ import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import SectionHeading from "./SectionHeading";
 import AnimatedSection from "./AnimatedSection";
-import { categories, projects } from "@/data/projects";
+import { categories, projects, type Project } from "@/data/projects";
+
+// The gallery build puts each project's cover photo first.
+const hasLandscapeCover = ({ photos: [cover] }: Project) => cover.w > cover.h;
 
 export default function Portfolio({
   headingAs = "h2",
@@ -22,9 +25,9 @@ export default function Portfolio({
   return (
     <section
       id="portfolio"
-      className="py-24 md:py-32 bg-[var(--color-background)]"
+      className="py-24 md:py-32 px-6 lg:px-12 bg-[var(--color-background)]"
     >
-      <div className="max-w-[1400px] mx-auto px-6">
+      <div className="max-w-page mx-auto">
         <SectionHeading
           as={headingAs}
           label="Our Work"
@@ -32,12 +35,12 @@ export default function Portfolio({
           description="Real couples, real celebrations — captured across the mountains of Himachal and beyond. Open any story to see the full gallery."
         />
 
-        <AnimatedSection className="flex flex-wrap justify-center gap-4 mb-12">
+        <AnimatedSection className="flex flex-wrap gap-3 mb-10">
           {categories.map((cat) => (
             <button
               key={cat}
               onClick={() => setFilter(cat)}
-              className={`px-6 py-2 text-xs tracking-widest uppercase transition-all duration-300 border ${
+              className={`rounded-full px-5 py-2 text-sm transition-all duration-300 border ${
                 filter === cat
                   ? "bg-[var(--color-accent)] text-black border-[var(--color-accent)]"
                   : "border-white/20 text-white/50 hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
@@ -48,7 +51,7 @@ export default function Portfolio({
           ))}
         </AnimatedSection>
 
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 grid-flow-dense gap-4">
           <AnimatePresence mode="popLayout">
             {filtered.map((project) => (
               <motion.div
@@ -57,18 +60,18 @@ export default function Portfolio({
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.4 }}
-                className={`group relative overflow-hidden cursor-pointer text-left block ${
-                  project.featured
-                    ? "col-span-1 md:col-span-2 row-span-2"
-                    : "col-span-1"
+                transition={{ duration: 0.25 }}
+                className={`group relative rounded-2xl overflow-hidden cursor-pointer text-left block ${
+                  hasLandscapeCover(project)
+                    ? "aspect-[4/3] md:aspect-[8/5] md:col-span-2"
+                    : "aspect-[4/5] w-full min-h-full"
                 }`}
               >
                 <Link
                   href={`/portfolio/${project.slug}/`}
                   className="block w-full h-full"
                 >
-                  <div className="image-hover-zoom w-full h-full min-h-[300px]">
+                  <div className="image-hover-zoom w-full h-full">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={project.cover}
@@ -81,13 +84,13 @@ export default function Portfolio({
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent opacity-70 group-hover:opacity-100 transition-opacity duration-500" />
 
                   {project.featured && (
-                    <span className="absolute top-4 left-4 bg-[var(--color-accent)] text-black text-[10px] tracking-widest uppercase px-3 py-1 font-medium">
+                    <span className="absolute top-4 left-4 bg-[var(--color-accent)] text-black text-[0.625rem] tracking-widest uppercase rounded-full px-3 py-1 font-medium">
                       Featured
                     </span>
                   )}
 
                   <div className="absolute bottom-0 left-0 right-0 p-6">
-                    <span className="text-[var(--color-accent)] text-[10px] tracking-[0.3em] uppercase">
+                    <span className="text-[var(--color-accent)] text-[0.625rem] tracking-[0.3em] uppercase">
                       {project.category}
                     </span>
                     <h3 className="font-[family-name:var(--font-playfair)] text-xl md:text-2xl text-white mt-1">

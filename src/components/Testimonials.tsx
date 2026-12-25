@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import SectionHeading from "./SectionHeading";
 import AnimatedSection from "./AnimatedSection";
 import ReviewLinks from "./ReviewLinks";
@@ -72,7 +71,7 @@ const STAR_PATH =
 function Stars({ rating }: { rating: number }) {
   return (
     <div
-      className="flex justify-center gap-1 mb-6"
+      className="flex gap-1 mb-6"
       role="img"
       aria-label={`Rated ${rating} out of 5`}
     >
@@ -118,9 +117,9 @@ export default function Testimonials() {
   return (
     <section
       id="testimonials"
-      className="py-24 md:py-32 px-6 bg-[var(--color-surface)]"
+      className="py-24 md:py-32 px-6 lg:px-12 bg-[var(--color-surface)]"
     >
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-page mx-auto">
         <SectionHeading
           label="Client Love"
           title="What They Say"
@@ -128,48 +127,46 @@ export default function Testimonials() {
         />
 
         <AnimatedSection>
-          <div className="max-w-4xl mx-auto relative">
-            <div className="absolute -top-8 left-0 font-[family-name:var(--font-playfair)] text-[120px] text-[var(--color-accent)]/10 leading-none select-none">
-              &ldquo;
-            </div>
-
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={current}
-                initial={{ opacity: 0, x: 50 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -50 }}
-                transition={{ duration: 0.5 }}
-                className="text-center"
+          <div className="grid lg:grid-cols-[3fr_2fr] gap-16 items-start">
+            <div>
+            <div className="grid items-start">
+              {testimonials.map((testimonial, i) => (
+              <div
+                key={testimonial.name}
+                aria-hidden={i !== current}
+                className={`[grid-area:1/1] transition-opacity duration-500 ${
+                  i === current ? "opacity-100" : "opacity-0 pointer-events-none"
+                }`}
               >
-                <Stars rating={testimonials[current].rating} />
-                <p className="font-[family-name:var(--font-playfair)] text-lg md:text-xl text-white/80 leading-relaxed italic mb-10">
-                  &ldquo;{testimonials[current].text}&rdquo;
+                <Stars rating={testimonial.rating} />
+                <p className="font-[family-name:var(--font-playfair)] text-lg md:text-xl lg:text-2xl lg:leading-relaxed text-white/80 leading-relaxed italic mb-10">
+                  &ldquo;{testimonial.text}&rdquo;
                 </p>
 
-                <div className="flex items-center justify-center gap-4">
+                <div className="flex items-center gap-4">
                   <div
                     aria-hidden="true"
                     className="w-14 h-14 rounded-full flex items-center justify-center border-2 border-[var(--color-accent)]/30 bg-[var(--color-accent)]/10 text-[var(--color-accent)] font-[family-name:var(--font-playfair)] text-lg"
                   >
-                    {initials(testimonials[current].name)}
+                    {initials(testimonial.name)}
                   </div>
                   <div className="text-left">
                     <div className="text-white font-medium">
-                      {testimonials[current].name}
+                      {testimonial.name}
                     </div>
                     <div className="text-[var(--color-accent)] text-sm">
-                      {testimonials[current].event}
+                      {testimonial.event}
                     </div>
                   </div>
                 </div>
-              </motion.div>
-            </AnimatePresence>
+              </div>
+              ))}
+            </div>
 
-            <div className="flex justify-center gap-4 mt-12">
+            <div className="flex gap-4 mt-12">
               <button
                 onClick={prev}
-                className="w-12 h-12 border border-white/20 flex items-center justify-center hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition-all duration-300 text-white/50"
+                className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition-all duration-300 text-white/50"
                 aria-label="Previous testimonial"
               >
                 <svg
@@ -204,7 +201,7 @@ export default function Testimonials() {
 
               <button
                 onClick={next}
-                className="w-12 h-12 border border-white/20 flex items-center justify-center hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition-all duration-300 text-white/50"
+                className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition-all duration-300 text-white/50"
                 aria-label="Next testimonial"
               >
                 <svg
@@ -223,7 +220,9 @@ export default function Testimonials() {
               </button>
             </div>
 
-            <div className="mt-16 pt-12 border-t border-white/10 text-center">
+            </div>
+
+            <div className="rounded-2xl border border-white/10 p-8 xl:p-12 text-center">
               <h3 className="font-[family-name:var(--font-playfair)] text-2xl text-white mb-2">
                 Celebrated with us?
               </h3>
@@ -231,7 +230,7 @@ export default function Testimonials() {
                 A few words from you help future couples choose with
                 confidence. It only takes a minute.
               </p>
-              <ReviewLinks />
+              <ReviewLinks variant="card" />
             </div>
           </div>
         </AnimatedSection>

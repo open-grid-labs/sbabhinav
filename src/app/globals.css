@@ -10,12 +10,23 @@
   --color-surface-light: #1e1e1e;
   --font-heading: var(--font-playfair);
   --font-body: var(--font-dm-sans);
+  --container-page: 120rem;
 }
 
 html {
+  /* Tailwind sizes are rem-based, so growing the root past ~1440px scales the
+     whole layout on large screens. Percentages keep browser font settings. */
+  font-size: clamp(100%, 68% + 0.36vw, 150%);
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
   scrollbar-width: thin;
   scrollbar-color: var(--color-accent) transparent;
+}
+
+@layer base {
+  h1, h2, h3 {
+    letter-spacing: -0.02em;
+  }
 }
 
 body {
@@ -75,12 +86,25 @@ body {
   animation: shimmer 4s linear infinite;
 }
 
+@keyframes nav-enter {
+  from { opacity: 0; transform: translateY(-12px); }
+}
+
+.nav-enter {
+  animation: nav-enter 0.35s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-enter { animation: none; }
+}
+
 .image-hover-zoom {
+  border-radius: 1rem;
   overflow: hidden;
 }
 
 .image-hover-zoom img {
-  transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transition: transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 .image-hover-zoom:hover img {

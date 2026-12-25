@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Logo from "./Logo";
@@ -16,9 +16,13 @@ const navLinks = [
   { name: "Contact", href: "/contact/" },
 ];
 
+// Darker glass once page content scrolls behind the floating bar.
+const GLASS = "bg-black/60 backdrop-blur-xl border-white/10";
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [hovered, setHovered] = useState<string | null>(null);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -46,72 +50,91 @@ export default function Navbar() {
     return normalizedPathname.startsWith(normalizedHref);
   };
 
+  const highlighted =
+    hovered ?? navLinks.find((link) => isActive(link.href))?.name;
+
   return (
-    <>
-      <motion.nav
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          scrolled
-            ? "bg-[#0a0a0a]/90 backdrop-blur-xl border-b border-white/5 py-4"
-            : "bg-transparent py-6"
-        }`}
+    <MotionConfig reducedMotion="user">
+      <nav
+        className="nav-enter fixed top-0 left-0 right-0 z-50 px-4 lg:px-12 pt-4 lg:pt-6 pointer-events-none"
       >
-        <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-          <Link href="/" className="group" aria-label="Stories by Abhinav — Home">
+        <div className="max-w-page mx-auto flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] *:pointer-events-auto">
+          <Link
+            href="/"
+            onClick={() => setMobileOpen(false)}
+            className={`justify-self-start flex items-center h-12 rounded-full px-4 lg:-ml-4 border transition-colors duration-200 ${
+              scrolled && !mobileOpen ? GLASS : "border-transparent"
+            }`}
+            aria-label="Stories by Abhinav — Home"
+          >
             <Logo />
           </Link>
 
-          <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => {
-              const active = isActive(link.href);
-              return (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  className={`text-sm tracking-widest uppercase transition-colors duration-300 ${
-                    active
-                      ? "text-[var(--color-accent)] font-medium"
-                      : "text-white/60 hover:text-[var(--color-accent)]"
-                  }`}
-                >
-                  {link.name}
-                </Link>
-              );
-            })}
+          <div
+            onMouseLeave={() => setHovered(null)}
+            className={`hidden lg:flex items-center h-12 px-1.5 rounded-full border transition-colors duration-200 ${
+              scrolled ? GLASS : "bg-white/15 backdrop-blur-md border-white/15"
+            }`}
+          >
+            {navLinks.map((link) => (
+              <Link
+                key={link.name}
+                href={link.href}
+                aria-current={isActive(link.href) ? "page" : undefined}
+                onMouseEnter={() => setHovered(link.name)}
+                className={`relative flex items-center h-9 px-3 xl:px-5 rounded-full text-[0.9375rem] transition-colors duration-200 ${
+                  isActive(link.href)
+                    ? "text-white"
+                    : "text-white/80 hover:text-white"
+                }`}
+              >
+                {highlighted === link.name && (
+                  <motion.span
+                    layoutId="nav-highlight"
+                    transition={{ type: "spring", stiffness: 500, damping: 38 }}
+                    className="absolute inset-0 rounded-full bg-white/15"
+                  />
+                )}
+                <span className="relative">{link.name}</span>
+              </Link>
+            ))}
           </div>
 
           <Link
             href="/contact/"
-            className="hidden md:inline-block px-6 py-2.5 border border-[var(--color-accent)] text-[var(--color-accent)] text-xs tracking-widest uppercase hover:bg-[var(--color-accent)] hover:text-black transition-all duration-300"
+            className="hidden lg:flex justify-self-end items-center h-12 px-6 rounded-full bg-[var(--color-accent)] text-black text-[0.9375rem] font-medium hover:bg-[var(--color-accent-light)] transition-colors duration-200"
           >
             Book Now
           </Link>
 
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="md:hidden relative w-8 h-8 flex flex-col justify-center items-center gap-1.5"
+            className={`lg:hidden w-12 h-12 rounded-full border flex flex-col justify-center items-center gap-1.5 transition-colors duration-200 ${
+              scrolled || mobileOpen
+                ? GLASS
+                : "bg-white/15 backdrop-blur-md border-white/15"
+            }`}
             aria-label="Toggle menu"
+            aria-expanded={mobileOpen}
           >
             <span
-              className={`block w-6 h-[1.5px] bg-white transition-all duration-300 ${
-                mobileOpen ? "rotate-45 translate-y-[4.5px]" : ""
+              className={`block w-5 h-[1.5px] bg-white transition-all duration-200 ${
+                mobileOpen ? "rotate-45 translate-y-[7.5px]" : ""
               }`}
             />
             <span
-              className={`block w-6 h-[1.5px] bg-white transition-all duration-300 ${
+              className={`block w-5 h-[1.5px] bg-white transition-all duration-200 ${
                 mobileOpen ? "opacity-0" : ""
               }`}
             />
             <span
-              className={`block w-6 h-[1.5px] bg-white transition-all duration-300 ${
-                mobileOpen ? "-rotate-45 -translate-y-[4.5px]" : ""
+              className={`block w-5 h-[1.5px] bg-white transition-all duration-200 ${
+                mobileOpen ? "-rotate-45 -translate-y-[7.5px]" : ""
               }`}
             />
           </button>
         </div>
-      </motion.nav>
+      </nav>
 
       <AnimatePresence>
         {mobileOpen && (
@@ -119,23 +142,23 @@ export default function Navbar() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 bg-[#0a0a0a]/98 backdrop-blur-2xl md:hidden flex flex-col items-center justify-center"
+            transition={{ duration: 0.18 }}
+            className="fixed inset-0 z-40 bg-[#0a0a0a]/98 backdrop-blur-2xl lg:hidden overflow-y-auto flex flex-col px-6 pt-32 pb-12"
           >
-            <div className="flex flex-col items-center gap-8">
+            <div className="my-auto flex flex-col items-center gap-6">
               {navLinks.map((link, i) => {
                 const active = isActive(link.href);
                 return (
                   <motion.div
                     key={link.name}
-                    initial={{ opacity: 0, y: 30 }}
+                    initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: i * 0.08 }}
+                    transition={{ duration: 0.25, delay: i * 0.03, ease: "easeOut" }}
                   >
                     <Link
                       href={link.href}
                       onClick={() => setMobileOpen(false)}
-                      className={`font-[family-name:var(--font-playfair)] text-3xl transition-colors ${
+                      className={`font-[family-name:var(--font-playfair)] text-2xl transition-colors ${
                         active
                           ? "text-[var(--color-accent)]"
                           : "text-white/80 hover:text-[var(--color-accent)]"
@@ -147,14 +170,18 @@ export default function Navbar() {
                 );
               })}
               <motion.div
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: navLinks.length * 0.08 }}
+                transition={{
+                  duration: 0.25,
+                  delay: navLinks.length * 0.03,
+                  ease: "easeOut",
+                }}
               >
                 <Link
                   href="/contact/"
                   onClick={() => setMobileOpen(false)}
-                  className="mt-4 inline-block px-8 py-3 border border-[var(--color-accent)] text-[var(--color-accent)] text-sm tracking-widest uppercase hover:bg-[var(--color-accent)] hover:text-black transition-all duration-300"
+                  className="mt-4 inline-block px-8 py-3 rounded-full bg-[var(--color-accent)] text-black text-base font-medium hover:bg-[var(--color-accent-light)] transition-all duration-200"
                 >
                   Book Now
                 </Link>
@@ -163,6 +190,6 @@ export default function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
-    </>
+    </MotionConfig>
   );
 }

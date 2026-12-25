@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageSections from "@/components/PageSections";
 import type { PageSection } from "@/data/page-content";
@@ -104,19 +103,19 @@ const sections: PageSection[] = [
 export default function PrivacyPolicyPage() {
   return (
     <main>
-      <Navbar />
-
-      <section className="pt-40 pb-8 px-6 bg-[var(--color-background)] text-center">
-        <span className="text-[var(--color-accent)] text-xs tracking-[0.3em] uppercase">
-          Legal
-        </span>
-        <h1 className="font-[family-name:var(--font-playfair)] text-4xl md:text-5xl lg:text-6xl text-white mt-4 mb-6">
-          Privacy Policy
-        </h1>
-        <p className="text-white/50 text-sm">Last updated {LAST_UPDATED}</p>
+      <section className="pt-40 pb-8 px-6 lg:px-12 bg-[var(--color-background)]">
+        <div className="max-w-5xl mx-auto">
+          <span className="text-[var(--color-accent)] text-xs tracking-[0.3em] uppercase">
+            Legal
+          </span>
+          <h1 className="font-[family-name:var(--font-playfair)] text-4xl md:text-5xl lg:text-6xl xl:text-7xl text-balance text-white mt-4 mb-6">
+            Privacy Policy
+          </h1>
+          <p className="text-white/50 text-sm">Last updated {LAST_UPDATED}</p>
+        </div>
       </section>
 
-      <section className="px-6 pb-24 bg-[var(--color-background)]">
+      <section className="px-6 lg:px-12 pb-24 bg-[var(--color-background)]">
         <PageSections sections={sections} />
       </section>
 
