@@ -34,8 +34,10 @@ export const services: Service[] = [
     shortDescription:
       "From sacred ceremonies to joyful celebrations — every emotion, every ritual, beautifully preserved forever.",
     heroImage: "/projects/service-wedding.jpg",
-    heroImageWidth: 1100,
-    heroImageHeight: 1651,
+    heroImageWidth: 1600,
+    heroImageHeight: 1066,
+    heroAlt:
+      "Bride and groom holding hands beneath coloured smoke and flower petals at a mountain wedding in Manali",
     whatToExpect: [
       "Full-day coverage of your ceremony and celebrations, shot candidly alongside posed portraits.",
       "A team that has covered weddings across Himachal Pradesh, so mountain light and hill-station venues are second nature.",
@@ -118,11 +120,11 @@ export const services: Service[] = [
     category: "Wedding Films",
     shortDescription:
       "Cinematic wedding films shot alongside our photography — highlight films, teasers and full-length edits of your celebration in the hills.",
-    heroImage: "/projects/hero-3-celebration.jpg",
-    heroImageWidth: 1920,
-    heroImageHeight: 1280,
+    heroImage: "/projects/service-films.jpg",
+    heroImageWidth: 1600,
+    heroImageHeight: 2000,
     heroAlt:
-      "Groom and family arriving in a decorated open car at a mountain wedding venue in Himachal Pradesh",
+      "Bride laughing behind her hand as the groom holds her other hand beneath apple blossoms in Manali",
     heading: "Cinematic Wedding Films in Himachal Pradesh",
     metaTitle: "Wedding Films in Himachal Pradesh | Stories by Abhinav",
     metaDescription:
@@ -209,7 +211,7 @@ export const services: Service[] = [
       { label: "Sofia & Sameer — Manali Wedding", href: "/portfolio/sofia-sameer/" },
       { label: "Wedding Photographer in Manali", href: "/wedding-photographer-manali/" },
     ],
-    relatedProjects: ["sofia-sameer", "pratiksha-sayam", "amit-anuj"],
+    relatedProjects: ["sofia-sameer", "akanksha-amey", "amit-anuj"],
     relatedHeading: "Weddings We've Covered",
     contactType: "Cinematic Film",
     showFilms: true,

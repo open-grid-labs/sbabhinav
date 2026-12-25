@@ -5,7 +5,11 @@ import { motion } from "framer-motion";
 import SectionHeading from "./SectionHeading";
 import AnimatedSection from "./AnimatedSection";
 import { CONTACT_EMAIL } from "@/constants/contact";
-import { WEDMEGOOD_PROFILE_URL } from "@/constants/links";
+import {
+  INSTAGRAM_HANDLE,
+  INSTAGRAM_URL,
+  WEDMEGOOD_PROFILE_URL,
+} from "@/constants/links";
 import ReviewLinks from "./ReviewLinks";
 
 const shootTypes = [
@@ -99,7 +103,7 @@ export default function Contact({
   return (
     <section
       id="contact"
-      className="relative py-24 md:py-32 px-6 bg-[var(--color-background)]"
+      className="relative py-24 md:py-32 px-6 lg:px-12 bg-[var(--color-background)]"
     >
       <div className="absolute inset-0 opacity-5">
         <div
@@ -111,7 +115,7 @@ export default function Contact({
         />
       </div>
 
-      <div className="max-w-7xl mx-auto relative z-10">
+      <div className="max-w-page mx-auto relative z-10">
         <SectionHeading
           as={headingAs}
           label="Let's Create Together"
@@ -119,7 +123,7 @@ export default function Contact({
           description="Ready to tell your story? Fill out the form below and let's start planning something extraordinary."
         />
 
-        <div className="grid md:grid-cols-5 gap-12 max-w-6xl mx-auto text-center md:text-left">
+        <div className="grid md:grid-cols-5 gap-12 xl:gap-20">
           <AnimatedSection className="md:col-span-3">
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid sm:grid-cols-2 gap-6">
@@ -236,13 +240,13 @@ export default function Contact({
                 />
               </div>
 
-              <div className="flex flex-col items-center md:items-start gap-4">
+              <div className="flex flex-col items-start gap-4">
                 <motion.button
                   type="submit"
                   disabled={status === "sending"}
                   whileHover={status === "sending" ? {} : { scale: 1.02 }}
                   whileTap={status === "sending" ? {} : { scale: 0.98 }}
-                  className="w-full sm:w-auto px-12 py-4 bg-[var(--color-accent)] text-black text-sm tracking-widest uppercase font-medium hover:bg-[var(--color-accent-light)] transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="w-full sm:w-auto rounded-full px-12 py-4 bg-[var(--color-accent)] text-black text-base font-medium hover:bg-[var(--color-accent-light)] transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   {status === "sending" ? "Sending…" : "Send Inquiry"}
                 </motion.button>
@@ -293,7 +297,7 @@ export default function Contact({
                 <div className="space-y-4 text-white/50">
                   <a
                     href={`mailto:${CONTACT_EMAIL}`}
-                    className="flex items-center justify-center md:justify-start gap-3 hover:text-[var(--color-accent)] transition-colors"
+                    className="flex items-center gap-3 hover:text-[var(--color-accent)] transition-colors"
                   >
                     <svg
                       className="w-5 h-5 text-[var(--color-accent)] shrink-0"
@@ -312,7 +316,7 @@ export default function Contact({
                   </a>
                   <a
                     href="tel:+918261814200"
-                    className="flex items-center justify-center md:justify-start gap-3 hover:text-[var(--color-accent)] transition-colors"
+                    className="flex items-center gap-3 hover:text-[var(--color-accent)] transition-colors"
                   >
                     <svg
                       className="w-5 h-5 text-[var(--color-accent)] shrink-0"
@@ -329,7 +333,7 @@ export default function Contact({
                     </svg>
                     +91 82618 14200
                   </a>
-                  <div className="flex items-start justify-center md:justify-start gap-3">
+                  <div className="flex items-start gap-3">
                     <svg
                       className="w-5 h-5 text-[var(--color-accent)] mt-0.5"
                       fill="none"
@@ -362,13 +366,13 @@ export default function Contact({
                 <h3 className="font-[family-name:var(--font-playfair)] text-xl text-white mb-4">
                   Follow Our Journey
                 </h3>
-                <div className="flex justify-center md:justify-start gap-4">
+                <div className="flex gap-4">
                   <a
-                    href="https://www.instagram.com/s.b.abhinav"
+                    href={INSTAGRAM_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="Instagram — @s.b.abhinav"
-                    className="w-10 h-10 border border-white/20 flex items-center justify-center hover:border-[var(--color-accent)] hover:bg-[var(--color-accent)] group transition-all duration-300"
+                    aria-label={`Instagram — @${INSTAGRAM_HANDLE}`}
+                    className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:border-[var(--color-accent)] hover:bg-[var(--color-accent)] group transition-all duration-300"
                   >
                     <svg
                       className="w-4 h-4 text-white/50 group-hover:text-black transition-colors"
@@ -381,7 +385,7 @@ export default function Contact({
                 </div>
               </div>
 
-              <div className="p-6 border border-[var(--color-accent)]/30 bg-[var(--color-accent)]/5">
+              <div className="rounded-2xl p-6 border border-[var(--color-accent)]/30 bg-[var(--color-accent)]/5">
                 <h3 className="font-[family-name:var(--font-playfair)] text-lg text-white mb-2">
                   Find Us on WedMeGood
                 </h3>
@@ -413,7 +417,7 @@ export default function Contact({
                 </a>
               </div>
 
-              <div className="p-6 border border-white/10">
+              <div className="rounded-2xl p-6 border border-white/10">
                 <h3 className="font-[family-name:var(--font-playfair)] text-lg text-white mb-2">
                   Worked With Us?
                 </h3>

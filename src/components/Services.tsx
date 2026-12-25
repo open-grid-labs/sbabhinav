@@ -1,6 +1,5 @@
 "use client";
 
-import {motion} from "framer-motion";
 import SectionHeading from "./SectionHeading";
 import AnimatedSection from "./AnimatedSection";
 import { services } from "@/data/services";
@@ -11,8 +10,8 @@ export default function Services({
   headingAs?: "h1" | "h2";
 }) {
   return (
-    <section id="services" className="py-24 md:py-32 bg-[var(--color-surface)]">
-      <div className="max-w-7xl mx-auto px-6">
+    <section id="services" className="py-24 md:py-32 px-6 lg:px-12 bg-[var(--color-surface)]">
+      <div className="max-w-page mx-auto">
         <SectionHeading
           as={headingAs}
           label="What We Do"
@@ -20,16 +19,14 @@ export default function Services({
           description="Every genre demands its own language. We speak them all fluently — from the grandeur of weddings to the precision of real estate."
         />
 
-	      <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+        <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-x-6 gap-y-12">
           {services.map((service, i) => (
-            <AnimatedSection key={service.title} delay={i * 0.1}>
-              <motion.a
+            <AnimatedSection key={service.title} delay={(i % 3) * 0.06}>
+              <a
                 href={`/services/${service.slug}/`}
-                whileHover={{ y: -8 }}
-                transition={{ duration: 0.3 }}
-                className="group relative overflow-hidden bg-[var(--color-background)] cursor-pointer h-full"
+                className="group relative block"
               >
-                <div className="image-hover-zoom aspect-[4/3]">
+                <div className="image-hover-zoom aspect-[4/3] xl:aspect-[4/5]">
                   <img
                     src={service.heroImage}
                     alt={service.title}
@@ -37,23 +34,22 @@ export default function Services({
                     height={service.heroImageHeight}
                     className="w-full h-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                 </div>
 
                 {service.category && (
-                  <span className="absolute top-4 right-4 bg-[var(--color-accent)] text-black text-[10px] tracking-widest uppercase px-3 py-1 font-medium">
+                  <span className="absolute top-4 right-4 bg-[var(--color-accent)] text-black text-[0.625rem] tracking-widest uppercase rounded-full px-3 py-1 font-medium">
                     {service.category}
                   </span>
                 )}
 
-                <div className="absolute bottom-0 left-0 right-0 p-6">
-                  <h3 className="font-[family-name:var(--font-playfair)] text-2xl text-white mb-2">
+                <div className="pt-5">
+                  <h3 className="font-[family-name:var(--font-playfair)] text-2xl xl:text-3xl text-white mb-2">
                     {service.title}
                   </h3>
-                  <p className="text-white/50 text-sm leading-relaxed line-clamp-3 group-hover:text-white/70 transition-colors duration-300">
+                  <p className="text-white/60 text-sm xl:text-base leading-relaxed line-clamp-3 group-hover:text-white/70 transition-colors duration-300">
                     {service.shortDescription}
                   </p>
-                  <div className="mt-4 flex items-center gap-2 text-[var(--color-accent)] text-xs tracking-widest uppercase opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                  <div className="mt-4 flex items-center gap-2 text-[var(--color-accent)] text-xs tracking-widest uppercase group-hover:text-[var(--color-accent-light)] transition-colors duration-300">
                     <span>Learn More</span>
                     <svg
                       className="w-4 h-4"
@@ -70,7 +66,7 @@ export default function Services({
                     </svg>
                   </div>
                 </div>
-              </motion.a>
+              </a>
             </AnimatedSection>
           ))}
         </div>

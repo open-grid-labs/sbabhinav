@@ -1,4 +1,5 @@
 import { CONTACT_EMAIL } from "@/constants/contact";
+import { INSTAGRAM_URL } from "@/constants/links";
 import { locations } from "@/data/locations";
 
 const BASE = "https://sbabhinav.com";
@@ -25,7 +26,7 @@ const localBusiness = {
       .map((l) => ({ "@type": "City", name: l.label })),
   ],
   sameAs: [
-    "https://www.instagram.com/s.b.abhinav",
+    INSTAGRAM_URL,
     "https://www.wedmegood.com/profile/Stories-by-Abhinav-25965298",
   ],
 };
@@ -38,7 +39,7 @@ const person = {
   worksFor: { "@id": `${BASE}/#business` },
   award: "WedMeGood User's Choice Award",
   url: BASE,
-  sameAs: ["https://www.instagram.com/s.b.abhinav"],
+  sameAs: [INSTAGRAM_URL],
 };
 
 export default function StructuredData() {

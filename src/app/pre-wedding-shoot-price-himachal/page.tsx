@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { PageHeader } from "@/components/SectionHeading";
 import FAQSection from "@/components/FAQSection";
 import PageSections, {
   BookingCTA,
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: `${BASE}/${SLUG}/`,
-    images: ["/projects/hero-2-prewedding.jpg"],
+    images: ["/projects/prewedding-banner.jpg"],
   },
 };
 
@@ -100,7 +100,7 @@ const sections: PageSection[] = [
       "Professionally edited photos delivered in an online gallery, ready for save-the-dates and invitations",
     ],
     paragraphs: [
-      "Over six years and more than 500 stories, we've shot pre-weddings across 20+ cities, and we're proud to be WedMeGood User's Choice Award winners. Want to see what a finished shoot looks like? Browse [Vipasha & Nikhil's Shimla pre-wedding](/portfolio/vipasha-nikhil/) or [Yogesh & Shivani's pre-wedding](/portfolio/yogesh-shivani/).",
+      "Over six years and more than 500 stories, we've shot pre-weddings across 20+ cities, and we're proud to be WedMeGood User's Choice Award winners. Want to see what a finished shoot looks like? Browse [Akshay & Shreya's Shimla pre-wedding](/portfolio/akshay-shreya/).",
     ],
   },
 ];
@@ -161,53 +161,41 @@ export default function PreWeddingPricePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
       />
-      <Navbar />
+      <PageHeader
+        label="Pre-Wedding Packages"
+        title="Pre-Wedding Shoot Price in Himachal Pradesh"
+        description="Planning your pre-wedding shoot and wondering about price? Here's what our pre-wedding packages in Himachal Pradesh include, what affects the final quote, and why shooting in Manali, Shimla or Dharamshala with a Sundernagar-based team keeps costs simpler than you might expect."
+      />
 
-      <section className="pt-40 pb-16 px-6 bg-[var(--color-background)] text-center">
-        <span className="text-[var(--color-accent)] text-xs tracking-[0.3em] uppercase">
-          Pre-Wedding Packages
-        </span>
-        <h1 className="font-[family-name:var(--font-playfair)] text-4xl md:text-5xl lg:text-6xl text-white mt-4 mb-6">
-          Pre-Wedding Shoot Price in Himachal Pradesh
-        </h1>
-        <p className="text-white/50 max-w-2xl mx-auto text-lg leading-relaxed">
-          Planning your pre-wedding shoot and wondering about price? Here&apos;s
-          what our pre-wedding packages in Himachal Pradesh include, what
-          affects the final quote, and why shooting in Manali, Shimla or
-          Dharamshala with a Sundernagar-based team keeps costs simpler than
-          you might expect.
-        </p>
-      </section>
-
-      <section className="px-6 pb-16">
-        <div className="max-w-4xl mx-auto image-hover-zoom">
+      <section className="px-6 lg:px-12 pb-16">
+        <div className="max-w-page mx-auto image-hover-zoom lg:aspect-[21/9]">
           <img
-            src="/projects/hero-2-prewedding.jpg"
-            alt="Bride-to-be in an orange outfit walking through a wheat field during a pre-wedding shoot in Himachal Pradesh"
-            width={1920}
-            height={1280}
+            src="/projects/prewedding-banner.jpg"
+            alt="Bride twirling in an ivory outfit beside the groom in a garden beneath the mountains in Manali"
+            width={1600}
+            height={1067}
             loading="eager"
             className="w-full h-full object-cover"
           />
         </div>
       </section>
 
-      <section className="px-6 pb-16">
-        <div className="max-w-5xl mx-auto">
-          <h2 className="font-[family-name:var(--font-playfair)] text-2xl md:text-3xl text-white mb-10 text-center">
+      <section className="px-6 lg:px-12 pb-16">
+        <div className="max-w-page mx-auto">
+          <h2 className="font-[family-name:var(--font-playfair)] text-2xl md:text-3xl xl:text-4xl text-white mb-10">
             Pre-Wedding Packages
           </h2>
           <div className="grid md:grid-cols-3 gap-8">
             {packages.map((p) => (
               <div key={p.name} className="border-t border-white/10 pt-6">
-                <h3 className="font-[family-name:var(--font-playfair)] text-xl text-white mb-4">
+                <h3 className="font-[family-name:var(--font-playfair)] text-xl xl:text-2xl text-white mb-4">
                   {p.name}
                 </h3>
                 <ul className="space-y-2">
                   {p.items.map((item) => (
                     <li
                       key={item}
-                      className="flex gap-3 text-white/50 text-sm leading-relaxed"
+                      className="flex gap-3 text-white/50 text-sm xl:text-base leading-relaxed"
                     >
                       <span className="text-[var(--color-accent)] shrink-0">
                         —
@@ -222,7 +210,7 @@ export default function PreWeddingPricePage() {
         </div>
       </section>
 
-      <section className="px-6 pb-16">
+      <section className="px-6 lg:px-12 pb-16">
         <PageSections sections={sections} />
       </section>
 
@@ -233,7 +221,7 @@ export default function PreWeddingPricePage() {
         href={CONTACT_HREF}
       />
 
-      <section className="px-6 pb-24">
+      <section className="px-6 lg:px-12 pb-24">
         <RelatedLinks
           links={[
             { label: "Pre-Wedding Shoot Service", href: "/services/pre-wedding-shoot/" },

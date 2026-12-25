@@ -41,19 +41,19 @@ export default function PageSections({
   sections: PageSection[];
 }) {
   return (
-    <div className="max-w-2xl mx-auto">
+    <div className="max-w-5xl mx-auto">
       {sections.map((section) => (
         <div key={section.heading}>
-          <h2 className="font-[family-name:var(--font-playfair)] text-2xl md:text-3xl text-white mt-12 mb-4">
+          <h2 className="font-[family-name:var(--font-playfair)] text-2xl md:text-3xl xl:text-4xl text-white mt-14 mb-5">
             {section.heading}
           </h2>
           {section.paragraphs?.map((p) => (
-            <p key={p.slice(0, 32)} className="text-white/60 leading-relaxed mb-5">
+            <p key={p.slice(0, 32)} className="text-white/70 text-lg xl:text-xl leading-relaxed mb-5">
               {withLinks(p)}
             </p>
           ))}
           {section.bullets && (
-            <ul className="space-y-2 mb-6 pl-5 list-disc marker:text-[var(--color-accent)] text-white/60">
+            <ul className="space-y-2 mb-6 pl-5 list-disc marker:text-[var(--color-accent)] text-white/70 text-lg xl:text-xl">
               {section.bullets.map((b) => (
                 <li key={b.slice(0, 32)} className="leading-relaxed">
                   {withLinks(b)}
@@ -103,11 +103,11 @@ export function BookingCTA({
   href?: string;
 }) {
   return (
-    <section className="px-6 py-16 md:py-24 text-center">
+    <section className="px-6 lg:px-12 py-16 md:py-24 text-center">
       <p className="text-white/50 max-w-xl mx-auto mb-8">{text}</p>
       <a
         href={href}
-        className="inline-block px-10 py-4 bg-[var(--color-accent)] text-black text-sm tracking-widest uppercase font-medium hover:bg-[var(--color-accent-light)] transition-all duration-300"
+        className="inline-block rounded-full px-10 py-4 bg-[var(--color-accent)] text-black text-base font-medium hover:bg-[var(--color-accent-light)] transition-all duration-300"
       >
         Check Availability
       </a>

@@ -23,6 +23,9 @@ const CATEGORY_INTRO: Record<string, string[]> = {
     "was shot function-side, close to the mehendi and haldi rituals rather than staged afterward",
     "is a documentary record of the mehendi and haldi celebrations, shot as the family experienced them",
   ],
+  "Ring Ceremony": [
+    "covers the couple's ring ceremony, with portraits of the two of them and the people closest to them",
+  ],
   Maternity: [
     "is a calm, unhurried maternity session shot at a relaxed pace",
     "is a portrait set built around comfort rather than spectacle",
@@ -55,6 +58,9 @@ const CATEGORY_DETAIL: Record<string, string[]> = {
     "Mehendi and haldi sets like this one are built from detail shots and reactions — patterns, colour, hands, and the people around the couple — caught rather than arranged.",
     "The studio's approach to mehendi and haldi coverage is to stay unobtrusive through the function and let the colour and mischief carry the gallery.",
   ],
+  "Ring Ceremony": [
+    "For ring ceremonies, the studio mixes candid coverage of the function with a few posed portraits of the couple and their families.",
+  ],
   Maternity: [
     "The session favoured soft, natural light and simple direction, with partners and family included in the frame where it made sense rather than a rigid shot list.",
     "Maternity sessions here are shot unhurried and mostly indoors, with direction kept minimal so the portraits stay intimate rather than posed.",
@@ -64,18 +70,23 @@ const CATEGORY_DETAIL: Record<string, string[]> = {
   ],
 };
 
-const LOCATION_TEXTURE: Record<"manali" | "studio" | "default", string> = {
+type LocationKey = "manali" | "uttarakhand" | "studio" | "default";
+
+const LOCATION_TEXTURE: Record<LocationKey, string> = {
   manali:
     "Shot in and around Manali, the set uses the mountain light and Himalayan backdrop the studio works with most often.",
+  uttarakhand:
+    "Shot on location in Uttarakhand, the set takes the studio beyond its home state of Himachal Pradesh.",
   studio:
     "Shot as an indoor studio session rather than on location, the set is built around controlled, soft lighting.",
   default:
     "Shot on location in Himachal Pradesh, the set uses the hill-station light and terrain the studio is based in.",
 };
 
-function locationKey(location: string): "manali" | "studio" | "default" {
+function locationKey(location: string): LocationKey {
   const loc = location.toLowerCase();
   if (loc.startsWith("manali")) return "manali";
+  if (loc.includes("uttarakhand")) return "uttarakhand";
   if (loc.includes("studio")) return "studio";
   return "default";
 }

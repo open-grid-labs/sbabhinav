@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Playfair_Display, DM_Sans } from "next/font/google";
+import Navbar from "@/components/Navbar";
 import StructuredData from "@/components/StructuredData";
 import { OG_IMAGE } from "@/constants/og";
 import "./globals.css";
@@ -76,6 +77,7 @@ export default function RootLayout({
     <html lang="en-IN" className={`${playfair.variable} ${dmSans.variable}`}>
       <body>
         <StructuredData />
+        <Navbar />
         {children}
       </body>
     </html>

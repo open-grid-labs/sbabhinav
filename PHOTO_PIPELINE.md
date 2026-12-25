@@ -9,7 +9,9 @@ any session/account can continue the work.
 | Thing                         | Location                                            | In git? |
 |-------------------------------|-----------------------------------------------------|---------|
 | Web-optimized gallery images  | `public/projects/<slug>/{t,f}/NNN.jpg`, `cover.jpg` | ✅ yes   |
-| Gallery data the site renders | `src/data/projects.ts` (auto-generated)             | ✅ yes   |
+| Home page slideshows | `public/projects/{hero,moments}/NNN.jpg` | ✅ yes |
+| CTA, footer, service and price page images | `public/projects/*.jpg` (from `SITE_PHOTOS` in the optimizer) | ✅ yes |
+| Gallery data the site renders | `src/data/projects.ts` and `src/data/slideshows.ts` (auto-generated) | ✅ yes   |
 | Inventory of every Drive file | `scripts/photo-inventory.json`                      | ✅ yes   |
 | Optimizer                     | `scripts/build-galleries.js`                        | ✅ yes   |
 | New-file detector             | `scripts/photo-check.js`                            | ✅ yes   |
@@ -56,12 +58,16 @@ node scripts/photo-check.js
 # 1. See what's new vs the committed inventory
 node scripts/photo-check.js
 
-# 2. Re-pull originals to a temp dir (they aren't kept on disk).
+# 2. Re-pull originals to a temp dir (they aren't kept on disk). Photos only:
+#    the filters skip the ~1 GB highlight video, which the optimizer ignores.
 #    Folder pinned by ID, so use your own remote name in place of "Google Drive":
 rclone copy "Google Drive,root_folder_id=18St4jcZhdvKx-nkbADt6_DX5uSNYenxJ:" \
-  /tmp/sbabhinav-photos --transfers=8 --drive-acknowledge-abuse
+  /tmp/sbabhinav-photos --transfers=8 --drive-acknowledge-abuse \
+  --ignore-case --include "*.jpg" --include "*.jpeg"
 #    For a brand-new couple/folder, first add its entry (slug, name, category,
-#    cover, featured?) to the CFG array in scripts/build-galleries.js
+#    cover, featured?) to the CFG array in scripts/build-galleries.js. The
+#    optimizer stops if the folders and CFG don't match, so for a couple removed
+#    from Drive, delete its CFG entry and public/projects/<slug>/.
 
 # 3. Regenerate the web galleries + manifest, then build
 PHOTO_SRC=/tmp/sbabhinav-photos node scripts/build-galleries.js
@@ -74,6 +80,21 @@ node scripts/photo-check.js --update
 rm -rf /tmp/sbabhinav-photos
 git add -A && git commit
 ```
+
+## Home page slideshows
+
+The top banner shows every photo in the Drive folder `Slide` (use wide photos),
+and "The Quiet Moments Matter Too" shows every photo in `Slide 2` (use upright
+photos), both in filename order. No code change is needed to add or remove one.
+
+## CTA, footer, service and price page images
+
+`build-galleries.js` also regenerates these from the same originals.
+`SITE_PHOTOS` in that script maps each one to a couple and an original filename.
+Replacing a file on Drive under the same name updates it on the next rebuild; to
+use a different photo, change its `source`.
+
+`public/projects/abhinav.jpg` (About page) is not on Drive, so it is not rebuilt.
 
 ## The highlight video
 

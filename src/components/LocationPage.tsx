@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { PageHeader } from "@/components/SectionHeading";
 import FAQSection from "@/components/FAQSection";
 import PageSections from "@/components/PageSections";
 import { projects } from "@/data/projects";
@@ -66,55 +66,53 @@ export default function LocationPage({ location }: { location: Location }) {
 
   return (
     <main>
-      <Navbar />
-
-      <section className="pt-40 pb-16 px-6 bg-[var(--color-background)] text-center">
-        <span className="text-[var(--color-accent)] text-xs tracking-[0.3em] uppercase">
-          {location.group === "pre-wedding"
+      <PageHeader
+        label={
+          location.group === "pre-wedding"
             ? "Pre-Wedding Shoots"
             : location.group === "region"
               ? "Wedding Photography"
-              : "Himachal Pradesh"}
-        </span>
-        <h1 className="font-[family-name:var(--font-playfair)] text-4xl md:text-5xl lg:text-6xl text-white mt-4 mb-6">
-          {location.heading}
-        </h1>
-        <p className="text-white/50 max-w-2xl mx-auto text-lg leading-relaxed">
-          {location.intro}
-        </p>
-      </section>
+              : "Himachal Pradesh"
+        }
+        title={location.heading}
+        description={location.intro}
+      />
 
-      <section className="px-6 pb-16">
-        <div className="max-w-5xl mx-auto grid md:grid-cols-3 gap-8">
+      <section className="px-6 lg:px-12 pb-16">
+        <div className="max-w-page mx-auto grid md:grid-cols-3 gap-8">
           {location.highlights.map((h) => (
             <div key={h.title} className="border-t border-white/10 pt-6">
-              <h2 className="font-[family-name:var(--font-playfair)] text-xl text-white mb-3">
+              <h2 className="font-[family-name:var(--font-playfair)] text-xl xl:text-2xl text-white mb-3">
                 {h.title}
               </h2>
-              <p className="text-white/50 text-sm leading-relaxed">{h.text}</p>
+              <p className="text-white/50 text-sm xl:text-base leading-relaxed">{h.text}</p>
             </div>
           ))}
         </div>
       </section>
 
       {location.sections && (
-        <section className="px-6 pb-16">
+        <section className="px-6 lg:px-12 pb-16">
           <PageSections sections={location.sections} />
         </section>
       )}
 
       {shownProjects.length > 0 && (
-        <section className="px-6 pb-16">
-          <div className="max-w-5xl mx-auto">
-            <h2 className="font-[family-name:var(--font-playfair)] text-2xl text-white mb-8 text-center">
+        <section className="px-6 lg:px-12 pb-16">
+          <div className="max-w-page mx-auto">
+            <h2 className="font-[family-name:var(--font-playfair)] text-2xl md:text-3xl xl:text-4xl text-white mb-8">
               {galleryHeading}
             </h2>
-            <div className="grid md:grid-cols-2 gap-4">
+            <div
+              className={`grid md:grid-cols-2 gap-4 ${
+                shownProjects.length % 3 === 0 ? "xl:grid-cols-3" : ""
+              }`}
+            >
               {shownProjects.map((project) => (
                 <a
                   key={project.slug}
                   href={`/portfolio/${project.slug}/`}
-                  className="group relative overflow-hidden block"
+                  className="group relative rounded-2xl overflow-hidden block"
                 >
                   <div className="image-hover-zoom aspect-[4/3]">
                     <img
@@ -126,10 +124,10 @@ export default function LocationPage({ location }: { location: Location }) {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
                   </div>
                   <div className="absolute bottom-0 left-0 right-0 p-6">
-                    <span className="text-[var(--color-accent)] text-[10px] tracking-[0.3em] uppercase">
+                    <span className="text-[var(--color-accent)] text-[0.625rem] tracking-[0.3em] uppercase">
                       {project.category}
                     </span>
-                    <h3 className="font-[family-name:var(--font-playfair)] text-xl text-white mt-1">
+                    <h3 className="font-[family-name:var(--font-playfair)] text-xl xl:text-2xl text-white mt-1">
                       {project.name}
                     </h3>
                     <p className="text-white/50 text-sm mt-1">
@@ -144,9 +142,9 @@ export default function LocationPage({ location }: { location: Location }) {
       )}
 
       {posts.length > 0 && (
-        <section className="px-6 pb-16">
-          <div className="max-w-5xl mx-auto">
-            <h2 className="font-[family-name:var(--font-playfair)] text-2xl text-white mb-8 text-center">
+        <section className="px-6 lg:px-12 pb-16">
+          <div className="max-w-page mx-auto">
+            <h2 className="font-[family-name:var(--font-playfair)] text-2xl md:text-3xl xl:text-4xl text-white mb-8">
               Planning Guides
             </h2>
             <div className="grid md:grid-cols-2 gap-6">
@@ -154,9 +152,9 @@ export default function LocationPage({ location }: { location: Location }) {
                 <a
                   key={post.slug}
                   href={`/blog/${post.slug}/`}
-                  className="block border border-white/10 p-6 hover:border-[var(--color-accent)] transition-colors duration-300"
+                  className="block rounded-2xl border border-white/10 p-6 hover:border-[var(--color-accent)] transition-colors duration-300"
                 >
-                  <span className="text-[var(--color-accent)] text-[10px] tracking-[0.3em] uppercase">
+                  <span className="text-[var(--color-accent)] text-[0.625rem] tracking-[0.3em] uppercase">
                     {post.category}
                   </span>
                   <h3 className="font-[family-name:var(--font-playfair)] text-lg text-white mt-2">
@@ -175,14 +173,14 @@ export default function LocationPage({ location }: { location: Location }) {
       {location.faqs && <FAQSection faqs={location.faqs} />}
 
       <section
-        className={`px-6 pb-24 text-center ${location.faqs ? "pt-24" : ""}`}
+        className={`px-6 lg:px-12 pb-24 text-center ${location.faqs ? "pt-24" : ""}`}
       >
         <p className="text-white/50 max-w-xl mx-auto mb-8">
           {location.closing}
         </p>
         <a
           href="/contact/"
-          className="inline-block px-10 py-4 bg-[var(--color-accent)] text-black text-sm tracking-widest uppercase font-medium hover:bg-[var(--color-accent-light)] transition-all duration-300"
+          className="inline-block rounded-full px-10 py-4 bg-[var(--color-accent)] text-black text-base font-medium hover:bg-[var(--color-accent-light)] transition-all duration-300"
         >
           Enquire Now
         </a>

@@ -5,7 +5,7 @@ import AnimatedSection from "./AnimatedSection";
 
 export default function CTABanner() {
   return (
-    <section className="relative py-32 px-6 overflow-hidden">
+    <section className="relative py-32 xl:py-44 px-6 lg:px-12 overflow-hidden">
       <img
         src="/projects/cta.jpg"
         alt=""
@@ -15,11 +15,11 @@ export default function CTABanner() {
       />
       <div className="absolute inset-0 bg-black/70" />
 
-      <AnimatedSection className="relative z-10 max-w-4xl mx-auto text-center">
+      <AnimatedSection className="relative z-10 max-w-5xl mx-auto text-center">
         <span className="text-[var(--color-accent)] text-xs tracking-[0.3em] uppercase">
           Limited Availability
         </span>
-        <h2 className="font-[family-name:var(--font-playfair)] text-4xl md:text-5xl lg:text-6xl text-white mt-4 mb-6">
+        <h2 className="font-[family-name:var(--font-playfair)] text-4xl md:text-5xl lg:text-6xl xl:text-7xl text-balance text-white mt-4 mb-6">
           Your Story Deserves
           <br />
           <span className="italic text-gradient">to Be Told</span>
@@ -33,7 +33,7 @@ export default function CTABanner() {
           href="/contact/"
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
-          className="inline-block px-12 py-4 bg-[var(--color-accent)] text-black text-sm tracking-widest uppercase font-medium hover:bg-[var(--color-accent-light)] transition-colors duration-300"
+          className="inline-block rounded-full px-12 py-4 bg-[var(--color-accent)] text-black text-base font-medium hover:bg-[var(--color-accent-light)] transition-colors duration-300"
         >
           Check Availability
         </motion.a>

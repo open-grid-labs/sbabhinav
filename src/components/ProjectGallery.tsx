@@ -47,13 +47,13 @@ export default function ProjectGallery({ photos, projectName }: ProjectGalleryPr
 
   return (
     <>
-      <div className="max-w-[1500px] mx-auto">
+      <div className="max-w-page mx-auto">
         <div className="columns-2 md:columns-3 lg:columns-4 gap-3 [column-fill:_balance]">
           {photos.map((photo, i) => (
             <button
               key={photo.thumb}
               onClick={() => setLightbox(i)}
-              className="mb-3 block w-full overflow-hidden group/th cursor-zoom-in text-left"
+              className="mb-3 block w-full rounded-xl overflow-hidden group/th cursor-zoom-in text-left"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img

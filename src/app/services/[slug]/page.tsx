@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { PageHeader } from "@/components/SectionHeading";
 import ProcessSection from "@/components/ProcessSection";
 import FAQSection from "@/components/FAQSection";
 import FilmGrid from "@/components/FilmGrid";
@@ -79,24 +79,15 @@ export default async function ServicePage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
       />
-      <Navbar />
-      <section className="relative pt-40 pb-16 px-6 bg-[var(--color-background)]">
-        <div className="max-w-4xl mx-auto text-center">
-          <span className="text-[var(--color-accent)] text-xs tracking-[0.3em] uppercase">
-            Photography Service
-          </span>
-          <h1 className="font-[family-name:var(--font-playfair)] text-4xl md:text-5xl lg:text-6xl text-white mt-4 mb-6">
-            {service.heading ?? service.title}
-          </h1>
-          <p className="text-white/50 max-w-2xl mx-auto text-lg leading-relaxed">
-            {service.intro ?? service.shortDescription}
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        label="Photography Service"
+        title={service.heading ?? service.title}
+        description={service.intro ?? service.shortDescription}
+      />
 
-      <section className="px-6 pb-16">
-        <div className="max-w-4xl mx-auto">
-          <div className="image-hover-zoom w-full h-full min-h-[300px] mb-12">
+      <section className="px-6 lg:px-12 pb-16">
+        <div className="max-w-page mx-auto grid lg:grid-cols-2 gap-12 xl:gap-24 items-center">
+          <div className="image-hover-zoom aspect-[4/3] lg:aspect-square">
             <img
               src={service.heroImage}
               alt={service.heroAlt ?? service.title}
@@ -107,30 +98,32 @@ export default async function ServicePage({
             />
           </div>
 
-          <h2 className="font-[family-name:var(--font-playfair)] text-2xl text-white mb-6">
-            What to Expect
-          </h2>
-          <ul className="space-y-4 mb-12">
-            {service.whatToExpect.map((item) => (
-              <li
-                key={item}
-                className="flex gap-3 text-white/60 leading-relaxed"
-              >
-                <span className="text-[var(--color-accent)] shrink-0">—</span>
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
+          <div>
+            <h2 className="font-[family-name:var(--font-playfair)] text-2xl md:text-3xl xl:text-4xl text-white mb-6">
+              What to Expect
+            </h2>
+            <ul className="space-y-4 mb-12">
+              {service.whatToExpect.map((item) => (
+                <li
+                  key={item}
+                  className="flex gap-3 text-white/60 xl:text-lg leading-relaxed"
+                >
+                  <span className="text-[var(--color-accent)] shrink-0">—</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
 
-          <a
-            href={contactHref}
-            className="inline-block px-10 py-4 bg-[var(--color-accent)] text-black text-sm tracking-widest uppercase font-medium hover:bg-[var(--color-accent-light)] transition-all duration-300"
-          >
-            Enquire About {service.title}
-          </a>
-
-          {service.sections && <PageSections sections={service.sections} />}
+            <a
+              href={contactHref}
+              className="inline-block rounded-full px-10 py-4 bg-[var(--color-accent)] text-black text-base font-medium hover:bg-[var(--color-accent-light)] transition-all duration-300"
+            >
+              Enquire About {service.title}
+            </a>
+          </div>
         </div>
+
+        {service.sections && <PageSections sections={service.sections} />}
       </section>
 
       {service.showFilms && (
@@ -142,9 +135,9 @@ export default async function ServicePage({
       <ProcessSection />
 
       {related.length > 0 && (
-        <section className="px-6 py-16 md:py-24 bg-[var(--color-surface)]">
-          <div className="max-w-5xl mx-auto">
-            <h2 className="font-[family-name:var(--font-playfair)] text-2xl md:text-3xl text-white mb-10 text-center">
+        <section className="px-6 lg:px-12 py-16 md:py-24 bg-[var(--color-surface)]">
+          <div className="max-w-page mx-auto">
+            <h2 className="font-[family-name:var(--font-playfair)] text-2xl md:text-3xl xl:text-4xl text-white mb-10">
               {service.relatedHeading ?? `Recent ${service.title} Stories`}
             </h2>
             <div className="grid md:grid-cols-3 gap-4">
@@ -152,9 +145,9 @@ export default async function ServicePage({
                 <a
                   key={project.slug}
                   href={`/portfolio/${project.slug}/`}
-                  className="group relative overflow-hidden block"
+                  className="group relative rounded-2xl overflow-hidden block"
                 >
-                  <div className="image-hover-zoom h-full w-full min-h-[300px]">
+                  <div className="image-hover-zoom aspect-[4/5]">
                     <img
                       src={project.cover}
                       alt={project.name}
@@ -183,7 +176,7 @@ export default async function ServicePage({
       )}
 
       {service.relatedLinks && (
-        <section className="px-6 pb-24">
+        <section className="px-6 lg:px-12 pb-24">
           <RelatedLinks links={service.relatedLinks} />
         </section>
       )}

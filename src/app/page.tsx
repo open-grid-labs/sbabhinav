@@ -1,6 +1,5 @@
-import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import About from "@/components/About";
+import HomeIntro from "@/components/HomeIntro";
 import Marquee from "@/components/Marquee";
 import Services from "@/components/Services";
 import ProcessSection from "@/components/ProcessSection";
@@ -13,13 +12,12 @@ import Footer from "@/components/Footer";
 export default function Home() {
   return (
     <main>
-      <Navbar />
       <Hero />
-      <About />
+      <HomeIntro />
       <Marquee />
-      <Services />
-      <ProcessSection />
       <Portfolio />
+      <ProcessSection />
+      <Services />
       <CTABanner />
       <Testimonials />
       <Contact />

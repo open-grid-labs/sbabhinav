@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import SectionHeading from "./SectionHeading";
 import AnimatedSection from "./AnimatedSection";
 
@@ -65,8 +64,8 @@ const steps = [
 
 export default function ProcessSection() {
   return (
-    <section className="py-24 md:py-32 px-6 bg-[var(--color-background)]">
-      <div className="max-w-7xl mx-auto">
+    <section className="py-24 md:py-32 px-6 lg:px-12 bg-[var(--color-background)]">
+      <div className="max-w-page mx-auto">
         <SectionHeading
           label="How It Works"
           title="Our Process"
@@ -75,18 +74,15 @@ export default function ProcessSection() {
 
         <div className="grid md:grid-cols-4 gap-8">
           {steps.map((step, i) => (
-            <AnimatedSection key={step.number} delay={i * 0.15}>
-              <motion.div
-                whileHover={{ y: -8 }}
-                className="relative group p-8 border border-white/5 hover:border-[var(--color-accent)]/30 transition-all duration-500"
-              >
-                <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-[var(--color-accent)]/0 via-[var(--color-accent)]/50 to-[var(--color-accent)]/0 scale-x-0 group-hover:scale-x-100 transition-transform duration-500" />
+            <AnimatedSection key={step.number} delay={i * 0.06}>
+              <div className="relative group pt-8 border-t border-white/15">
+                <div className="absolute -top-px left-0 w-full h-[1px] bg-gradient-to-r from-[var(--color-accent)]/0 via-[var(--color-accent)]/50 to-[var(--color-accent)]/0 scale-x-0 group-hover:scale-x-100 transition-transform duration-500" />
 
-                <span className="block text-center font-[family-name:var(--font-playfair)] text-5xl text-[var(--color-accent)]/60 group-hover:text-[var(--color-accent)] transition-colors duration-500">
+                <span className="block font-[family-name:var(--font-playfair)] text-5xl text-[var(--color-accent)]/60 group-hover:text-[var(--color-accent)] transition-colors duration-500">
                   {step.number}
                 </span>
 
-                <div className="mt-4 mb-4 flex justify-center">
+                <div className="mt-4 mb-4">
                   <svg
                     className="w-8 h-8 text-[var(--color-accent)]"
                     fill="none"
@@ -97,13 +93,13 @@ export default function ProcessSection() {
                   </svg>
                 </div>
 
-                <h3 className="font-[family-name:var(--font-playfair)] text-xl text-white mb-3 text-center">
+                <h3 className="font-[family-name:var(--font-playfair)] text-xl xl:text-2xl text-white mb-3">
                   {step.title}
                 </h3>
-                <p className="text-white/40 text-sm leading-relaxed text-center">
+                <p className="text-white/50 text-sm xl:text-base leading-relaxed">
                   {step.description}
                 </p>
-              </motion.div>
+              </div>
             </AnimatedSection>
           ))}
         </div>

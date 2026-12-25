@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FAQSection from "@/components/FAQSection";
 import { blogPosts } from "@/data/blog";
@@ -93,36 +92,36 @@ export default async function BlogPostPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(article) }}
       />
 
-      <Navbar />
-
-      <section className="pt-40 pb-12 px-6 bg-[var(--color-background)] text-center">
-        <span className="text-[var(--color-accent)] text-xs tracking-[0.3em] uppercase">
-          {post.category}
-        </span>
-        <h1 className="font-[family-name:var(--font-playfair)] text-3xl md:text-4xl lg:text-5xl text-white mt-4 mb-6 max-w-3xl mx-auto">
-          {post.title}
-        </h1>
-        <p className="text-white/30 text-xs">
-          <time dateTime={post.date}>{formatDate(post.date)}</time>
-          {post.updated && (
-            <>
-              {" · Updated "}
-              <time dateTime={post.updated}>{formatDate(post.updated)}</time>
-            </>
-          )}
-        </p>
-        <nav className="text-white/30 text-xs mt-6" aria-label="Breadcrumb">
-          <a href="/" className="hover:text-[var(--color-accent)]">
-            Home
-          </a>{" "}
-          / <a href="/blog/" className="hover:text-[var(--color-accent)]">
-            Blog
-          </a>
-        </nav>
+      <section className="pt-40 pb-12 px-6 lg:px-12 bg-[var(--color-background)]">
+        <div className="max-w-5xl mx-auto">
+          <span className="text-[var(--color-accent)] text-xs tracking-[0.3em] uppercase">
+            {post.category}
+          </span>
+          <h1 className="font-[family-name:var(--font-playfair)] text-3xl md:text-4xl lg:text-5xl xl:text-6xl text-balance text-white mt-4 mb-6">
+            {post.title}
+          </h1>
+          <p className="text-white/50 text-sm">
+            <time dateTime={post.date}>{formatDate(post.date)}</time>
+            {post.updated && (
+              <>
+                {" · Updated "}
+                <time dateTime={post.updated}>{formatDate(post.updated)}</time>
+              </>
+            )}
+          </p>
+          <nav className="text-white/50 text-sm mt-6" aria-label="Breadcrumb">
+            <a href="/" className="hover:text-[var(--color-accent)]">
+              Home
+            </a>{" "}
+            / <a href="/blog/" className="hover:text-[var(--color-accent)]">
+              Blog
+            </a>
+          </nav>
+        </div>
       </section>
 
-      <article className="px-6 pb-16">
-        <div className="max-w-2xl mx-auto">
+      <article className="px-6 lg:px-12 pb-16">
+        <div className="max-w-5xl mx-auto">
           <Content />
         </div>
       </article>
@@ -130,18 +129,18 @@ export default async function BlogPostPage({
       {post.faqs && <FAQSection faqs={post.faqs} />}
 
       <section
-        className={`px-6 ${post.faqs ? "py-24" : "pb-24"} text-center`}
+        className={`px-6 lg:px-12 ${post.faqs ? "py-24" : "pb-24"} text-center`}
       >
         <div className="flex flex-wrap justify-center gap-4">
           <a
             href="/portfolio/"
-            className="px-8 py-3 border border-white/20 text-white text-sm tracking-widest uppercase hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition-all duration-300"
+            className="rounded-full px-8 py-3 border border-white/20 text-white text-base hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition-all duration-300"
           >
             View Portfolio
           </a>
           <a
             href="/contact/"
-            className="px-8 py-3 bg-[var(--color-accent)] text-black text-sm tracking-widest uppercase font-medium hover:bg-[var(--color-accent-light)] transition-all duration-300"
+            className="rounded-full px-8 py-3 bg-[var(--color-accent)] text-black text-base font-medium hover:bg-[var(--color-accent-light)] transition-all duration-300"
           >
             Enquire Now
           </a>

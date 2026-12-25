@@ -21,14 +21,12 @@ export const films: Film[] = [
     couple: "Pratiksha & Sayam",
     title: "Wedding Highlight 2026",
     location: "Shimla, Himachal Pradesh",
-    project: "pratiksha-sayam",
   },
   {
     youtubeId: "i93tgTPmOG0",
     couple: "Pratiksha & Sayam",
     title: "Pre-Wedding Film",
     location: "Shimla, Himachal Pradesh",
-    project: "pratiksha-sayam",
   },
   {
     youtubeId: "HozipTFKYRg",
@@ -42,7 +40,6 @@ export const films: Film[] = [
     couple: "Vipasha & Nikhil",
     title: "Pre-Wedding Film",
     location: "Shimla, Himachal Pradesh",
-    project: "vipasha-nikhil",
   },
   {
     youtubeId: "a2TFFYZw_7g",

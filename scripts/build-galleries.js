@@ -7,11 +7,13 @@ const fs = require("fs");
 // Before a full rebuild, re-pull them from Drive into PHOTO_SRC using your own
 // rclone remote (the folder is pinned by ID, so any drive remote works):
 //   rclone copy "Google Drive,root_folder_id=18St4jcZhdvKx-nkbADt6_DX5uSNYenxJ:" \
-//     /tmp/sbabhinav-photos --transfers=8 --drive-acknowledge-abuse
+//     /tmp/sbabhinav-photos --transfers=8 --drive-acknowledge-abuse \
+//     --ignore-case --include "*.jpg" --include "*.jpeg"
 // then:  PHOTO_SRC=/tmp/sbabhinav-photos node scripts/build-galleries.js
 const SRC = process.env.PHOTO_SRC || "/tmp/sbabhinav-photos";
 const PUB = path.join(REPO, "public", "projects");
 const MANIFEST = path.join(REPO, "src", "data", "projects.ts");
+const SLIDES_MANIFEST = path.join(REPO, "src", "data", "slideshows.ts");
 
 // keyed by the exact top-level dir name (prefix match for the suffixed ones)
 const CFG = [
@@ -43,42 +45,6 @@ const CFG = [
 		featured: true
 	},
 	{
-		match: "Pratiksha x sayam",
-		slug: "pratiksha-sayam",
-		name: "Pratiksha & Sayam",
-		category: "Wedding",
-		location: "Shimla, Himachal Pradesh",
-		cover: "DSC01357.jpg",
-		featured: false
-	},
-	{
-		match: "Yogesh x shivani",
-		slug: "yogesh-shivani",
-		name: "Yogesh & Shivani",
-		category: "Pre-Wedding",
-		location: "Mandi, Himachal Pradesh",
-		cover: "DSC06421.jpg",
-		featured: false
-	},
-	{
-		match: "AASHIMA CHANDEL",
-		slug: "aashima-chandel",
-		name: "Aashima Chandel",
-		category: "Wedding",
-		location: "Mandi, Himachal Pradesh",
-		cover: "RUV00280.jpg",
-		featured: false
-	},
-	{
-		match: "Neeraj X SHAGUN",
-		slug: "neeraj-shagun",
-		name: "Neeraj & Shagun",
-		category: "Wedding",
-		location: "Mandi, Himachal Pradesh",
-		cover: "RUV01428.jpg",
-		featured: false
-	},
-	{
 		match: "NEHA MATERNITY",
 		slug: "neha-maternity",
 		name: "Neha — Maternity",
@@ -88,38 +54,67 @@ const CFG = [
 		featured: false
 	},
 	{
-		match: "Vipasha x nikhil",
-		slug: "vipasha-nikhil",
-		name: "Vipasha & Nikhil",
+		match: "Mehak X Ankit",
+		slug: "mehak-ankit",
+		name: "Mehak & Ankit",
+		category: "Wedding",
+		location: "Dehradun, Uttarakhand",
+		cover: "RUV07471.jpg",
+		featured: false
+	},
+	{
+		match: "Akshay x Shreya",
+		slug: "akshay-shreya",
+		name: "Akshay & Shreya",
 		category: "Pre-Wedding",
 		location: "Shimla, Himachal Pradesh",
-		cover: "DSC01200.jpg",
+		cover: "RUV00348.jpg",
 		featured: false
 	},
 	{
-		match: "HITAKSHI",
-		slug: "hitakshi",
-		name: "Hitakshi",
+		match: "Akanksha Weds Amey",
+		slug: "akanksha-amey",
+		name: "Akanksha & Amey",
 		category: "Wedding",
-		location: "Mandi, Himachal Pradesh",
-		cover: null,
+		location: "Triyuginarayan Temple, Uttarakhand",
+		cover: "RUV04016.jpg",
 		featured: false
 	},
 	{
-		match: "NISHANT X RASHMI",
-		slug: "nishant-rashmi",
-		name: "Nishant & Rashmi",
-		category: "Wedding",
-		location: "Mandi, Himachal Pradesh",
-		cover: null,
+		match: "Praduman X Kirti",
+		slug: "praduman-kirti",
+		name: "Praduman & Kirti",
+		category: "Ring Ceremony",
+		location: "Dharamshala, Himachal Pradesh",
+		cover: "_DSC0812.jpg",
+		exclude: ["_DSC0812 copy.jpg", "_DSC9300(1) copy.jpg"], // near-duplicate edits
 		featured: false
 	},
+];
+
+// Drive folders whose photos, in filename order, become a slideshow on the home page.
+const SLIDESHOWS = [
+	{dir: "Slide", name: "heroSlides", out: "hero", width: 2560},
+	{dir: "Slide 2", name: "momentSlides", out: "moments", width: 1600},
+];
+
+// Standalone images used by the CTA, footer, service and price pages. They are
+// keyed by original filename because gallery numbers shift when photos are added.
+const SITE_PHOTOS = [
+	{out: "prewedding-banner.jpg", slug: "sofia-sameer", source: "A (607).jpg", width: 2400},
+	{out: "cta.jpg", slug: "sofia-sameer", source: "A (409).jpg", width: 2560, height: 1440},
+	{out: "service-wedding.jpg", slug: "tenzin-dev", source: "RUV00593.jpg", width: 2400},
+	{out: "service-prewedding.jpg", slug: "sofia-sameer", source: "A (244).jpg", width: 1600},
+	{out: "service-films.jpg", slug: "sofia-sameer", source: "A (192).jpg", width: 1600, height: 2000, position: "bottom"},
+	{out: "service-maternity.jpg", slug: "neha-maternity", source: "RUV00061.jpg", width: 2400},
+	{out: "service-mehendi.jpg", slug: "tenzin-dev", source: "DSC02132.jpg", width: 2400},
 ];
 
 function listJpgs(dir) {
 	const out = [];
 	(function walk(p) {
 		for (const f of fs.readdirSync(p).sort()) {
+			if (f.startsWith(".")) continue; // macOS writes "._photo.jpg" files on external drives
 			const fp = path.join(p, f);
 			if (fs.statSync(fp).isDirectory()) walk(fp);
 			else if (/\.jpe?g$/i.test(f)) out.push(fp);
@@ -132,13 +127,49 @@ function listJpgs(dir) {
 	const topDirs = fs.readdirSync(SRC).filter(d => fs.statSync(path.join(SRC, d)).isDirectory());
 	const projects = [];
 
-	for (const cfg of CFG) {
-		const dir = topDirs.find(d => d === cfg.match || d.startsWith(cfg.match));
-		if (!dir) {
-			console.log("!! no dir for", cfg.match);
-			continue;
+	// Stop before writing anything: a missing folder would drop that couple from the site.
+	const isKnown = d => SLIDESHOWS.some(s => s.dir === d) || CFG.some(c => d.startsWith(c.match));
+	const unknown = topDirs.filter(d => !isKnown(d));
+	const missing = [
+		...SLIDESHOWS.map(s => s.dir).filter(dir => !topDirs.includes(dir)),
+		...CFG.map(c => c.match).filter(match => !topDirs.some(d => d.startsWith(match)))
+	];
+	if (unknown.length || missing.length) {
+		throw new Error(`Folders in ${SRC} don't match CFG and SLIDESHOWS. Not configured: ${unknown.join(", ") || "none"}. Missing: ${missing.join(", ") || "none"}.`);
+	}
+
+	const slideshows = [];
+	for (const {dir, name, out, width} of SLIDESHOWS) {
+		const outDir = path.join(PUB, out);
+		fs.rmSync(outDir, {recursive: true, force: true});
+		fs.mkdirSync(outDir, {recursive: true});
+		const slides = [];
+		for (const [i, file] of listJpgs(path.join(SRC, dir)).entries()) {
+			const filename = `${String(i + 1).padStart(3, "0")}.jpg`;
+			const info = await sharp(file).rotate().resize({width, withoutEnlargement: true})
+				.jpeg({quality: 80, mozjpeg: true, progressive: true}).toFile(path.join(outDir, filename));
+			slides.push({src: `/projects/${out}/${filename}`, width: info.width, height: info.height});
 		}
-		let files = listJpgs(path.join(SRC, dir));
+		if (!slides.length) throw new Error(`No JPG photos in "${dir}".`);
+		slideshows.push(`export const ${name}: Slide[] = ${JSON.stringify(slides, null, 2)};\n`);
+		console.log(`${dir.padEnd(18)} ${String(slides.length).padStart(3)} slides`);
+	}
+	fs.writeFileSync(SLIDES_MANIFEST, `// AUTO-GENERATED by build-galleries.js — do not edit by hand.
+export type Slide = { src: string; width: number; height: number };
+
+${slideshows.join("\n")}`);
+
+	for (const cfg of CFG) {
+		const dir = topDirs.find(d => d.startsWith(cfg.match));
+		const files = listJpgs(path.join(SRC, dir)).filter(f => !cfg.exclude?.includes(path.basename(f)));
+
+		for (const {out, source, width, height, position} of SITE_PHOTOS.filter(p => p.slug === cfg.slug)) {
+			const original = files.find(f => path.basename(f) === source);
+			if (!original) throw new Error(`${out}: "${source}" not found in "${dir}". Update SITE_PHOTOS or re-pull the folder.`);
+			await sharp(original).rotate().resize({width, height, position, withoutEnlargement: true})
+				.jpeg({quality: 80, mozjpeg: true, progressive: true}).toFile(path.join(PUB, out));
+			console.log(`${out} <- ${cfg.slug}/${source}`);
+		}
 
 		// put the cover image first if configured
 		if (cfg.cover) {
@@ -151,8 +182,11 @@ function listJpgs(dir) {
 
 		const tDir = path.join(PUB, cfg.slug, "t");
 		const fDir = path.join(PUB, cfg.slug, "f");
-		fs.mkdirSync(tDir, {recursive: true});
-		fs.mkdirSync(fDir, {recursive: true});
+		// Clear old output so photos removed from an album stop being published.
+		for (const outDir of [tDir, fDir]) {
+			fs.rmSync(outDir, {recursive: true, force: true});
+			fs.mkdirSync(outDir, {recursive: true});
+		}
 
 		const photos = [];
 		for (let i = 0; i < files.length; i++) {
