@@ -11,9 +11,9 @@ import { WEDMEGOOD_PROFILE_URL } from "@/constants/links";
 
 const BASE = "https://sbabhinav.com";
 const SLUG = "pre-wedding-shoot-price-himachal";
-const TITLE = "Pre-Wedding Shoot Price in Himachal | Stories by Abhinav";
+const TITLE = "Pre-Wedding Shoot Price in Himachal: 2027 Packages";
 const DESCRIPTION =
-  "Pre-wedding shoot price in Himachal: half-day, full-day and multi-location packages for Manali, Shimla and Dharamshala, and what changes the cost.";
+  "Pre-wedding shoot prices in Himachal: typical half-day and full-day rates, what each package includes, and what changes the cost in Manali and Shimla.";
 const CONTACT_HREF = "/contact/?type=Pre-Wedding%20Shoot";
 
 export const metadata: Metadata = {
@@ -109,7 +109,7 @@ const faqs: Faq[] = [
   {
     question: "How much does a pre-wedding shoot cost in Himachal Pradesh?",
     answer:
-      "It depends on the package, the locations, travel and whether you add a teaser film. A half-day shoot near Sundernagar costs the least, while full-day and multi-location shoots cost more. Our starting packages are listed on our WedMeGood profile — share your dates and preferred locations and we'll send a personalised quote.",
+      "As a guide, studio listings for Manali and Kullu show roughly ₹10,000–₹25,000 for a half day and ₹25,000–₹60,000 for a full day of photos, with film extra. Those are market rates, not our quote. Ours depends on the package, the locations, travel and whether you add a teaser film. A half-day shoot near Sundernagar costs the least, while full-day and multi-location shoots cost more. Our starting packages are listed on our WedMeGood profile — share your dates and preferred locations and we'll send a personalised quote.",
   },
   {
     question: "Is a pre-wedding shoot in Manali more expensive than in Shimla?",

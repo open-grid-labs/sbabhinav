@@ -28,7 +28,7 @@ export async function generateMetadata({
   if (!project) return {};
   
   return {
-    title: `${project.name} — ${project.category} in ${project.location} | Stories by Abhinav`,
+    title: `${project.name} — ${project.category} in ${project.location}`,
     description: `${project.count} photographs from ${project.name}'s ${project.category.toLowerCase()} in ${project.location}, shot by Stories by Abhinav.`,
     alternates: { canonical: `/portfolio/${project.slug}/` },
     openGraph: {
