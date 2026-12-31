@@ -11,6 +11,7 @@ const navLinks = [
   { name: "About", href: "/about/" },
   { name: "Services", href: "/services/" },
   { name: "Portfolio", href: "/portfolio/" },
+  { name: "Stories", href: "/stories/" },
   { name: "Blog", href: "/blog/" },
   { name: "Testimonials", href: "/#testimonials" },
   { name: "Contact", href: "/contact/" },
@@ -58,7 +59,7 @@ export default function Navbar() {
       <nav
         className="nav-enter fixed top-0 left-0 right-0 z-50 px-4 lg:px-12 pt-4 lg:pt-6 pointer-events-none"
       >
-        <div className="max-w-page mx-auto flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] *:pointer-events-auto">
+        <div className="max-w-page mx-auto flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-x-2 xl:gap-x-4 *:pointer-events-auto">
           <Link
             href="/"
             onClick={() => setMobileOpen(false)}
@@ -82,7 +83,7 @@ export default function Navbar() {
                 href={link.href}
                 aria-current={isActive(link.href) ? "page" : undefined}
                 onMouseEnter={() => setHovered(link.name)}
-                className={`relative flex items-center h-9 px-3 xl:px-5 rounded-full text-[0.9375rem] transition-colors duration-200 ${
+                className={`relative flex items-center h-9 px-2 xl:px-3.5 2xl:px-5 rounded-full text-sm xl:text-[0.9375rem] transition-colors duration-200 ${
                   isActive(link.href)
                     ? "text-white"
                     : "text-white/80 hover:text-white"
@@ -102,7 +103,7 @@ export default function Navbar() {
 
           <Link
             href="/contact/"
-            className="hidden lg:flex justify-self-end items-center h-12 px-6 rounded-full bg-[var(--color-accent)] text-black text-[0.9375rem] font-medium hover:bg-[var(--color-accent-light)] transition-colors duration-200"
+            className="hidden lg:flex justify-self-end items-center h-12 px-5 xl:px-6 rounded-full whitespace-nowrap bg-[var(--color-accent)] text-black text-[0.9375rem] font-medium hover:bg-[var(--color-accent-light)] transition-colors duration-200"
           >
             Book Now
           </Link>
