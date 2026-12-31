@@ -3,6 +3,7 @@ import type { Faq } from "./page-content";
 export type BlogPost = {
   slug: string;
   title: string;
+  metaTitle?: string; // search result title, when it should differ from the H1
   description: string;
   date: string; // YYYY-MM-DD
   updated?: string; // YYYY-MM-DD, set when a post is meaningfully revised
@@ -15,28 +16,82 @@ export type BlogPost = {
 export const blogPosts: BlogPost[] = [
   {
     slug: "best-pre-wedding-shoot-locations-manali",
-    title: "Best Pre-Wedding Shoot Locations in Manali",
+    title: "5 Best Pre-Wedding Shoot Locations in Manali",
     description:
-      "From apple orchards to alpine meadows — where to shoot a pre-wedding session in Manali, and when to go for the best light.",
+      "Old Manali orchards, Solang Valley, Naggar, Sethan and Jogini Falls: where to plan a pre-wedding shoot in Manali, with the best month and light for each.",
     date: "2026-03-02",
+    updated: "2026-12-25",
     category: "Pre-Wedding",
+    faqs: [
+      {
+        question: "Which is the best place for a pre-wedding shoot in Manali?",
+        answer:
+          "Solang Valley is best for big mountain views and snow, Old Manali for apple orchards, and Naggar for wooden heritage architecture. Most couples combine two or three in one day.",
+      },
+      {
+        question: "What is the best month for a pre-wedding shoot in Manali?",
+        answer:
+          "March to May is best for apple blossoms, October for clear skies and autumn colour, and December to February for snow.",
+      },
+      {
+        question: "How much does a pre-wedding shoot in Manali cost?",
+        answer:
+          "Studio listings show roughly ₹10,000–₹25,000 for a half day and ₹25,000–₹60,000 for a full day of photos. A reel or film costs more.",
+      },
+    ],
   },
   {
     slug: "best-pre-wedding-shoot-locations-shimla",
-    title: "Shimla Pre-Wedding Shoot Locations",
+    title: "8 Best Pre-Wedding Shoot Locations in Shimla",
     description:
-      "The Ridge at sunrise, Jakhoo, Mashobra, Naldehra, Kufri and Chail — where to plan a pre-wedding shoot in Shimla, with light, season and crowd tips.",
+      "The Ridge, Christ Church, Jakhoo, Mashobra, Naldehra, Kufri, Chail and the toy train: Shimla pre-wedding locations with the best light, season and permit tips.",
     date: "2026-10-30",
+    updated: "2026-12-25",
     category: "Pre-Wedding",
+    faqs: [
+      {
+        question: "Which is the best place for a pre-wedding shoot in Shimla?",
+        answer:
+          "For heritage streets, choose the Ridge, Mall Road and Christ Church at sunrise. For forests and orchards, choose Mashobra or Naldehra. For snow, Kufri is the closest option to town.",
+      },
+      {
+        question: "What is the best time for a pre-wedding shoot in Shimla?",
+        answer:
+          "September to November gives the clearest skies and golden light. March to June is pleasant, with blossoms in spring, and December to February brings a chance of snow at Kufri and on the Ridge.",
+      },
+      {
+        question: "Do you need permission for a pre-wedding shoot in Shimla?",
+        answer:
+          "Casual photography in public areas such as the Ridge is generally fine. Private orchards, the Naldehra golf course, the Chail Palace grounds and railway premises need permission, and drones have their own rules.",
+      },
+    ],
   },
   {
     slug: "wedding-photography-cost-himachal-pradesh-guide",
     title: "Wedding Photography Cost in Himachal Pradesh: A 2027 Guide",
+    metaTitle: "Wedding Photographer Price in Himachal: 2027 Cost Guide",
     description:
-      "What actually drives wedding photography pricing in Himachal Pradesh — coverage days, team size, travel, and deliverables — so you know what to ask for.",
+      "What wedding photographers in Himachal charge: many listings show ₹30,000–₹1,00,000 a day for photo and video. See what changes the price and what to ask.",
     date: "2026-03-09",
-    updated: "2026-11-21",
+    updated: "2026-12-25",
     category: "Wedding",
+    faqs: [
+      {
+        question: "How much does a wedding photographer cost in Himachal Pradesh?",
+        answer:
+          "Studio listings on wedding directories for Shimla, Mandi and Manali mostly show about ₹30,000 to ₹1,00,000 for one day of photo and video. Two or three day weddings cost more. These are listed market rates, not our quote.",
+      },
+      {
+        question: "Is video included in a wedding photography package?",
+        answer:
+          "Not always. Some studios quote photo and video together, while others price a cinematic film separately. Ask for the two to be listed on separate lines so you can compare quotes.",
+      },
+      {
+        question: "Do wedding photographers charge extra for travel in Himachal?",
+        answer:
+          "Often, yes. A team coming from outside Himachal may add travel, hotel nights and extra days. A Himachal-based team usually has lower travel costs. Ask whether travel and stay are included.",
+      },
+    ],
   },
   {
     slug: "manali-vs-shimla-destination-wedding",
@@ -66,15 +121,17 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "pre-wedding-shoot-cost-manali",
     title: "Pre-Wedding Shoot Cost in Manali: 2027 Price Guide",
+    metaTitle: "Manali Pre-Wedding Shoot Cost & Photoshoot Price 2027",
     description:
-      "How much a pre-wedding shoot in Manali costs in 2027 — typical price ranges, what's included, and the five things that change the quote most.",
+      "Manali photoshoot prices for 2027: about ₹10,000–₹25,000 for a half day, ₹25,000–₹60,000 for a full day, more with film. See what changes the cost.",
     date: "2026-11-21",
+    updated: "2026-12-25",
     category: "Pre-Wedding",
     faqs: [
       {
         question: "How much does a pre-wedding shoot in Manali cost?",
         answer:
-          "Most pre-wedding shoots in Manali cost between ₹15,000 and ₹1,50,000 in total. A local photo-only half day sits at the lower end; a full day with a reel or teaser film, or a multi-day shoot with a travelling team, sits at the higher end.",
+          "Most pre-wedding shoots in Manali cost between ₹10,000 and ₹1,50,000 in total. A local photo-only half day sits at the lower end; a full day with a reel or teaser film, or a multi-day shoot with a travelling team, sits at the higher end.",
       },
       {
         question: "What is the best month for a pre-wedding shoot in Manali?",
@@ -91,11 +148,23 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "destination-wedding-cost-himachal-pradesh",
     title: "Destination Wedding Cost in Himachal Pradesh (2027 Budget Guide)",
+    metaTitle: "Destination Wedding Cost in Himachal: 2027 Price Guide",
     description:
-      "A realistic 2027 budget for a destination wedding in Himachal — venue and rooms, catering, decor, photography and guest travel, with sample budgets and ways to save.",
+      "₹5–12 lakh for 30–50 guests, ₹15–40 lakh for 100–150. Compare destination wedding costs in Manali, Shimla, Dharamshala and Kasauli, with ways to save.",
     date: "2026-11-21",
+    updated: "2026-12-25",
     category: "Wedding",
     faqs: [
+      {
+        question: "What is the cost of a destination wedding in Manali?",
+        answer:
+          "Plan for roughly ₹5–12 lakh for 30–50 guests and ₹15–40 lakh for 100–150 guests over two or three days. Many Manali venues list vegetarian plates at about ₹650–₹1,200, with premium resorts higher, and rooms are usually the bigger cost.",
+      },
+      {
+        question: "What is the cost of a destination wedding in Shimla?",
+        answer:
+          "Many Shimla resorts list vegetarian plates at about ₹1,000–₹2,000, and some Shimla-area hotels list full-property packages from about ₹6.5 lakh a day for 38 rooms to ₹17.5 lakh a day for 70 rooms. The total depends mostly on rooms and the number of days.",
+      },
       {
         question: "How much does a destination wedding in Himachal cost?",
         answer:
@@ -165,10 +234,12 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "himachali-wedding-rituals-photography-guide",
-    title: "Himachali Wedding Rituals: A Photographer's Guide to Pahari Weddings",
+    title: "Himachali Wedding Rituals: A Guide to Pahari Weddings",
+    metaTitle: "Himachali Wedding Rituals: Pahari Customs in Order",
     description:
-      "Batna, Nati, the mama's role, the nath, pheras, vidaai and the dham — the key Himachali wedding rituals and how to plan photography around each one.",
+      "Himachali (Pahari) wedding rituals explained in order: roka, batna, Nati, the mama’s role, lagan, pheras, vidaai and dham, plus how to photograph each one.",
     date: "2026-11-21",
+    updated: "2026-12-25",
     category: "Wedding",
     faqs: [
       {
@@ -306,9 +377,11 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "pre-wedding-shoot-permits-drone-rules-himachal",
     title: "Pre-Wedding Shoot Permits & Drone Rules in Himachal",
+    metaTitle: "Photography & Drone Permission in Himachal: Shoot Rules",
     description:
-      "Where you need permission for a pre-wedding shoot in Himachal — orchards, hotels, temples, heritage sites, railways, Rohtang — and how drone rules work for weddings.",
+      "No permit is needed for a small shoot in most public places in Himachal. See where you do need permission: drones, temples, orchards, railways and Rohtang.",
     date: "2026-11-21",
+    updated: "2026-12-25",
     category: "Planning",
     faqs: [
       {

@@ -143,10 +143,11 @@ export const locations: Location[] = [
     group: "city",
     label: "Manali",
     heading: "Wedding Photographer in Manali",
+    metaTitle: "Wedding Photographer in Manali | Candid & Destination",
     projects: { location: "Manali" },
     galleryHeading: "Stories Shot in Manali",
     metaDescription:
-      "Stories by Abhinav shoots weddings and pre-wedding sessions in Manali, Himachal Pradesh — real celebrations captured against the Himalayas.",
+      "Wedding photographer in Manali for destination weddings, haldi and pre-wedding shoots. Himachal-based team, 500+ stories. See real Manali weddings.",
     intro:
       "Based in Himachal Pradesh, Stories by Abhinav has shot real weddings and celebrations in Manali against the backdrop of the Himalayas — candid coverage of ceremonies, rituals, and the mountain light in between.",
     highlights: [
@@ -167,7 +168,7 @@ export const locations: Location[] = [
       "Planning a wedding or pre-wedding shoot in Manali? We travel across Himachal Pradesh and are happy to plan around your dates and venue.",
     relatedPosts: [
       "best-pre-wedding-shoot-locations-manali",
-      "manali-vs-shimla-destination-wedding",
+      "destination-wedding-cost-himachal-pradesh",
       "pre-wedding-shoot-cost-manali",
       "snow-wedding-himachal-pradesh-guide",
       "pre-wedding-shoot-spiti-lahaul-sissu",
@@ -212,10 +213,11 @@ export const locations: Location[] = [
     group: "city",
     label: "Shimla",
     heading: "Wedding Photographer in Shimla",
+    metaTitle: "Wedding Photographer in Shimla | Candid & Destination",
     projects: { location: "Shimla" },
     galleryHeading: "Stories Shot in Shimla",
     metaDescription:
-      "Wedding and pre-wedding photographer in Shimla, Himachal Pradesh. Candid destination wedding coverage by Stories by Abhinav.",
+      "Wedding photographer in Shimla for hotel, resort and pre-wedding shoots. Himachal-based team with clear travel costs. See our work and check your dates.",
     intro:
       "Shimla's colonial architecture, deodar forests and hilltop venues make it one of Himachal's favourite wedding destinations. Stories by Abhinav travels to Shimla and its surrounding hills for weddings and pre-wedding shoots.",
     highlights: [
@@ -235,8 +237,8 @@ export const locations: Location[] = [
     closing:
       "Planning a wedding or pre-wedding shoot in Shimla? We travel across Himachal Pradesh and are happy to plan around your dates and venue.",
     relatedPosts: [
+      "destination-wedding-cost-himachal-pradesh",
       "manali-vs-shimla-destination-wedding",
-      "mountain-pre-wedding-shoot-outfit-guide",
       "best-pre-wedding-shoot-locations-shimla",
       "snow-wedding-himachal-pradesh-guide",
       "how-to-choose-destination-wedding-venue-himachal",
@@ -247,10 +249,11 @@ export const locations: Location[] = [
     group: "city",
     label: "Dharamshala",
     heading: "Wedding Photographer in Dharamshala",
+    metaTitle: "Wedding Photographer in Dharamshala & McLeodganj",
     projects: { location: "Dharamshala" },
     galleryHeading: "Stories Shot in Dharamshala",
     metaDescription:
-      "Wedding and pre-wedding photographer in Dharamshala and McLeodganj, Himachal Pradesh. Candid destination wedding coverage by Stories by Abhinav.",
+      "Wedding photographer in Dharamshala and McLeodganj for destination weddings, haldi and pre-wedding shoots. See a real celebration and check your dates.",
     intro:
       "With the Dhauladhar range behind it and the Kangra valley below, Dharamshala is one of Himachal's most striking places to get married. Stories by Abhinav travels to Dharamshala and McLeodganj for weddings and pre-wedding shoots.",
     highlights: [
@@ -270,7 +273,7 @@ export const locations: Location[] = [
     closing:
       "Planning a wedding or pre-wedding shoot in Dharamshala? Tell us your dates and we'll plan around your venue.",
     relatedPosts: [
-      "mountain-pre-wedding-shoot-outfit-guide",
+      "destination-wedding-cost-himachal-pradesh",
       "questions-to-ask-before-booking-wedding-photographer-himachal",
       "pre-wedding-shoot-locations-dharamshala-mcleodganj",
       "best-time-for-pre-wedding-shoot-himachal",
@@ -281,10 +284,11 @@ export const locations: Location[] = [
     group: "pre-wedding",
     label: "Shimla",
     heading: "Pre-Wedding Shoot in Shimla",
+    metaTitle: "Pre-Wedding Shoot in Shimla: Locations & Packages",
     projects: { location: "Shimla", category: "Pre-Wedding" },
     galleryHeading: "Pre-Wedding Shoots in Shimla",
     metaDescription:
-      "Plan a pre-wedding shoot in Shimla with Stories by Abhinav — heritage streets, deodar forests and valley views, timed around the light and the crowds.",
+      "Pre-wedding shoot in Shimla: the Ridge, Mashobra, Naldehra and deodar forests, timed around light and crowds. See a real Shimla shoot and packages.",
     intro:
       "Shimla mixes heritage architecture with forested hillsides, so one shoot can feel both classic and wild. We plan locations and timing so your pre-wedding photos feel unhurried, even in a busy hill town.",
     highlights: [

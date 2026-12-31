@@ -30,7 +30,7 @@ export async function generateMetadata({
   const post = blogPosts.find((p) => p.slug === slug);
   if (!post) return {};
   return {
-    title: `${post.title} | Stories by Abhinav`,
+    title: post.metaTitle ?? post.title,
     description: post.description,
     alternates: { canonical: `/blog/${post.slug}/` },
     openGraph: {
@@ -77,7 +77,8 @@ export default async function BlogPostPage({
     datePublished: post.date,
     dateModified: post.updated ?? post.date,
     url: `${BASE}/blog/${post.slug}/`,
-    author: { "@type": "Person", name: "Abhinav" },
+    image: `${BASE}${OG_IMAGE.url}`,
+    author: { "@type": "Person", name: "Abhinav", url: `${BASE}/about/` },
     publisher: { "@id": `${BASE}/#business` },
   };
 

@@ -39,7 +39,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/privacy-policy/`, changeFrequency: "yearly", priority: 0.3 },
     ...blogPosts.map((p) => ({
       url: `${BASE}/blog/${p.slug}/`,
-      lastModified: p.date,
+      lastModified: p.updated ?? p.date,
       changeFrequency: "yearly" as const,
       priority: 0.6,
     })),
