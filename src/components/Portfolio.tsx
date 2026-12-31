@@ -32,7 +32,7 @@ export default function Portfolio({
           as={headingAs}
           label="Our Work"
           title="Portfolio"
-          description="Real couples, real celebrations — captured across the mountains of Himachal and beyond. Open any story to see the full gallery."
+          description="Real couples, real celebrations — captured across the mountains of Himachal and beyond. Open any album to see the full gallery."
         />
 
         <AnimatedSection className="flex flex-wrap gap-3 mb-10">

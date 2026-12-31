@@ -3,6 +3,7 @@ import { projects } from "@/data/projects";
 import { services } from "@/data/services";
 import { blogPosts } from "@/data/blog";
 import { locations } from "@/data/locations";
+import { stories } from "@/data/stories";
 
 export const dynamic = "force-static";
 
@@ -22,6 +23,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/portfolio/`, changeFrequency: "weekly", priority: 0.8 },
     ...projects.map((p) => ({
       url: `${BASE}/portfolio/${p.slug}/`,
+      changeFrequency: "yearly" as const,
+      priority: 0.7,
+    })),
+    { url: `${BASE}/stories/`, changeFrequency: "monthly", priority: 0.8 },
+    ...stories.map((s) => ({
+      url: `${BASE}/stories/${s.slug}/`,
+      lastModified: s.date,
       changeFrequency: "yearly" as const,
       priority: 0.7,
     })),

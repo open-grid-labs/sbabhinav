@@ -1,5 +1,6 @@
 import Hero from "@/components/Hero";
 import HomeIntro from "@/components/HomeIntro";
+import HomeStories from "@/components/HomeStories";
 import Marquee from "@/components/Marquee";
 import Services from "@/components/Services";
 import ProcessSection from "@/components/ProcessSection";
@@ -15,6 +16,7 @@ export default function Home() {
       <Hero />
       <HomeIntro />
       <Marquee />
+      <HomeStories />
       <Portfolio />
       <ProcessSection />
       <Services />

@@ -7,6 +7,7 @@ import FilmGrid from "@/components/FilmGrid";
 import { films } from "@/data/films";
 import { projects } from "@/data/projects";
 import { services } from "@/data/services";
+import { stories } from "@/data/stories";
 import { getProjectStory } from "@/lib/project-story";
 
 const BASE = "https://sbabhinav.com";
@@ -46,6 +47,7 @@ export default async function ProjectPage({ params }: PageProps) {
 
   const service = services.find((s) => s.category === project.category);
   const story = getProjectStory(project, projects);
+  const weddingStory = stories.find((s) => s.project === project.slug);
   const projectFilms = films.filter((f) => f.project === project.slug);
 
   const breadcrumb = {
@@ -114,6 +116,14 @@ export default async function ProjectPage({ params }: PageProps) {
               {paragraph}
             </p>
           ))}
+          {weddingStory && (
+            <a
+              href={`/stories/${weddingStory.slug}/`}
+              className="inline-block text-[var(--color-accent)] underline underline-offset-4 hover:text-[var(--color-accent-light)] transition-colors"
+            >
+              Read {project.name}&apos;s story
+            </a>
+          )}
         </div>
       </section>
 
